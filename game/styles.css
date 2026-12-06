@@ -1,0 +1,124 @@
+/* RANTAI KATA — dark purple table, gold letter tiles, big readable type.
+   No web fonts, no images: everything is CSS + system fonts, so the game
+   loads offline and the screenshots stay crisp when shrunk. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #14101f;
+  color: #f4f1ff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex; justify-content: center;
+}
+#app { width: 100%; max-width: 1080px; padding: 18px 28px 22px; }
+h1 { font-size: 64px; letter-spacing: 2px; line-height: 1; }
+h1 .gold { color: #ffd166; }
+.subtitle { color: #b3a9d6; font-size: 20px; margin-top: 8px; }
+
+/* ---- top bar (play screen) ---- */
+.topbar { display: flex; gap: 14px; align-items: stretch; margin-bottom: 12px; }
+.stat {
+  background: #221b36; border: 2px solid #3a2f5c; border-radius: 14px;
+  padding: 8px 16px; min-width: 110px;
+}
+.stat .label { font-size: 12px; letter-spacing: 2px; color: #b3a9d6; }
+.stat .value { font-size: 30px; font-weight: 800; line-height: 1.1; }
+.stat.gold .value { color: #ffd166; }
+.stat.green .value { color: #7ef0c1; }
+.timer { flex: 1; background: #221b36; border: 2px solid #3a2f5c; border-radius: 14px; padding: 8px 16px; }
+.timer .label { font-size: 12px; letter-spacing: 2px; color: #b3a9d6; display: flex; justify-content: space-between; }
+.timer .label b { color: #f4f1ff; font-size: 16px; }
+.timerbar { height: 14px; background: #14101f; border-radius: 8px; margin-top: 8px; overflow: hidden; }
+.timerbar > div { height: 100%; background: #7ef0c1; border-radius: 8px; transition: width .12s linear; }
+.timerbar.low > div { background: #ff8fa3; }
+
+/* ---- chain trail ---- */
+.chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 14px; min-height: 40px; }
+.chain .cap { color: #b3a9d6; font-size: 14px; letter-spacing: 1px; margin-right: 4px; }
+.chip {
+  background: #2c2347; border: 2px solid #4a3d7a; border-radius: 999px;
+  padding: 5px 12px; font-weight: 700; font-size: 16px;
+}
+.chip b { color: #ffd166; }
+.chain .arrow { color: #7ef0c1; font-weight: 800; }
+
+/* ---- required letter + clue ---- */
+.letter-row { display: flex; gap: 18px; align-items: stretch; margin-bottom: 14px; }
+.need {
+  background: #221b36; border: 3px solid #ffd166; border-radius: 18px;
+  padding: 10px 22px; text-align: center; min-width: 190px;
+}
+.need .label { font-size: 13px; letter-spacing: 2px; color: #b3a9d6; }
+.need .big { font-size: 64px; font-weight: 900; color: #ffd166; line-height: 1; }
+.clue {
+  flex: 1; background: #221b36; border: 2px solid #3a2f5c; border-radius: 18px;
+  padding: 12px 18px; font-size: 19px; color: #e8e2ff; display: flex; align-items: center;
+}
+.clue .dim { color: #b3a9d6; }
+
+/* ---- current word ---- */
+.current {
+  background: #14101f; border: 3px dashed #4a3d7a; border-radius: 18px;
+  min-height: 86px; display: flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 12px; margin-bottom: 14px;
+}
+.current .word { font-size: 52px; font-weight: 900; letter-spacing: 10px; }
+.current .word .hl { color: #ffd166; }
+.current .placeholder { color: #6f6396; font-size: 20px; letter-spacing: 2px; }
+.current.shake { animation: shake .35s; border-color: #ff8fa3; }
+@keyframes shake { 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+
+/* ---- rack ---- */
+.rack { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+.tile {
+  width: 76px; height: 76px; border-radius: 14px; border: none; cursor: pointer;
+  background: #ffd166; color: #231a05; font-size: 38px; font-weight: 900;
+  box-shadow: 0 5px 0 #b98a1d; transition: transform .06s;
+}
+.tile:hover { transform: translateY(-3px); }
+.tile:active { transform: translateY(2px); box-shadow: 0 2px 0 #b98a1d; }
+.tile.used { background: #3a2f5c; color: #6f6396; box-shadow: 0 5px 0 #241d3d; transform: translateY(3px); }
+
+/* ---- buttons ---- */
+.actions { display: flex; gap: 12px; justify-content: center; margin-bottom: 14px; }
+.btn {
+  border: none; border-radius: 14px; cursor: pointer; font-weight: 800;
+  font-size: 19px; padding: 14px 24px; color: #14101f; background: #7ef0c1;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn.ghost { background: #2c2347; color: #f4f1ff; border: 2px solid #4a3d7a; }
+.btn.gold { background: #ffd166; }
+.btn.big { font-size: 26px; padding: 18px 44px; }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* ---- feedback + footer ---- */
+.feedback { text-align: center; font-size: 22px; font-weight: 700; min-height: 34px; }
+.feedback.good { color: #7ef0c1; }
+.feedback.bad { color: #ff8fa3; }
+.rules-foot { text-align: center; color: #b3a9d6; font-size: 15px; margin-top: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---- start / end screens ---- */
+.center { text-align: center; padding-top: 26px; }
+.cards { display: flex; gap: 14px; margin: 26px 0; }
+.card {
+  flex: 1; background: #221b36; border: 2px solid #3a2f5c; border-radius: 18px;
+  padding: 18px; text-align: left;
+}
+.card .n { font-size: 30px; }
+.card h3 { font-size: 21px; margin: 6px 0; color: #ffd166; }
+.card p { font-size: 17px; line-height: 1.45; color: #e8e2ff; }
+.controls { color: #b3a9d6; font-size: 16px; margin: 8px 0 22px; line-height: 1.6; }
+.controls b { color: #f4f1ff; }
+.best-line { font-size: 19px; color: #ffd166; margin-bottom: 20px; font-weight: 700; }
+.end-score { font-size: 92px; font-weight: 900; color: #ffd166; line-height: 1; }
+.end-sub { font-size: 22px; color: #b3a9d6; margin: 8px 0 20px; }
+.stats { display: flex; gap: 14px; justify-content: center; margin-bottom: 18px; }
+.stat-box { background: #221b36; border: 2px solid #3a2f5c; border-radius: 14px; padding: 12px 20px; min-width: 150px; }
+.stat-box .label { font-size: 12px; letter-spacing: 2px; color: #b3a9d6; }
+.stat-box .value { font-size: 32px; font-weight: 800; }
+.newbest {
+  display: inline-block; background: #ffd166; color: #231a05; font-weight: 900;
+  border-radius: 999px; padding: 6px 18px; font-size: 18px; margin-bottom: 14px;
+}
+.end-chain { color: #b3a9d6; font-size: 16px; margin-bottom: 22px; line-height: 1.7; }
+.end-chain b { color: #f4f1ff; }

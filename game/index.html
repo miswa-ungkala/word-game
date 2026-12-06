@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rantai Kata — Chain Word Rush</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ START ============ -->
+  <section id="screen-start" class="center">
+    <h1>RANTAI <span class="gold">KATA</span></h1>
+    <p class="subtitle">Chain Word Rush — sambung kata secepat kilat, sebelum waktu habis.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="n">🔗</div>
+        <h3>1. SAMBUNG</h3>
+        <p>Setiap kata baru harus diawali <b>huruf terakhir</b> kata sebelumnya. KUCIN<b>G</b> → <b>G</b>ELAS → <b>S</b>API.</p>
+      </div>
+      <div class="card">
+        <div class="n">🔤</div>
+        <h3>2. EJA DARI UBIN</h3>
+        <p>Klik ubin huruf atau ketik di keyboard untuk mengeja kata dari kamus (min. 3 huruf). Kata Indonesia + Inggris.</p>
+      </div>
+      <div class="card">
+        <div class="n">⏱️</div>
+        <h3>3. KEJAR WAKTU</h3>
+        <p>Mulai 75 detik. Jawaban benar <b>+4 detik</b> dan kombo naik. Jawaban salah −3 detik, lewati −5 detik.</p>
+      </div>
+    </div>
+    <p class="controls">Kontrol: <b>klik ubin / ketik huruf</b> untuk mengeja &nbsp;•&nbsp; <b>Enter</b> kirim &nbsp;•&nbsp; <b>Backspace</b> hapus &nbsp;•&nbsp; <b>H</b> petunjuk (−2 dtk) &nbsp;•&nbsp; <b>S</b> lewati (−5 dtk)</p>
+    <p class="best-line" id="start-best">Skor terbaik: 0</p>
+    <button class="btn gold big" id="btn-start">▶ &nbsp;MULAI MAIN</button>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" hidden>
+    <div class="topbar">
+      <div class="stat gold"><div class="label">SKOR</div><div class="value" id="hud-score">0</div></div>
+      <div class="timer"><div class="label"><span>WAKTU</span><b id="hud-time">75 dtk</b></div><div class="timerbar" id="timerbar"><div id="timerfill" style="width:83%"></div></div></div>
+      <div class="stat green"><div class="label">KOMBO</div><div class="value" id="hud-combo">×0</div></div>
+      <div class="stat"><div class="label">LEVEL</div><div class="value" id="hud-level">1</div></div>
+    </div>
+
+    <div class="chain" id="chain-trail"><span class="cap">RANTAI:</span></div>
+
+    <div class="letter-row">
+      <div class="need"><div class="label">HURUF BERIKUT</div><div class="big" id="need-letter">K</div></div>
+      <div class="clue" id="clue"><span class="dim">Tekan PETUNJUK (H) untuk bocoran arti satu jawaban — biayanya 2 detik.</span></div>
+    </div>
+
+    <div class="current" id="current-box"><span class="placeholder">KLIK UBIN / KETIK HURUF</span></div>
+    <div class="rack" id="rack"></div>
+
+    <div class="actions">
+      <button class="btn gold" id="btn-submit">✓ KIRIM (Enter)</button>
+      <button class="btn ghost" id="btn-clear">⌫ HAPUS</button>
+      <button class="btn ghost" id="btn-hint">💡 PETUNJUK (H)</button>
+      <button class="btn ghost" id="btn-skip">⏭ LEWATI (S)</button>
+    </div>
+
+    <p class="feedback" id="feedback"></p>
+    <p class="rules-foot">Rantai: tiap kata diawali huruf terakhir kata sebelumnya • Benar +4 dtk • Salah −3 dtk • Kombo = poin bonus</p>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screen-end" class="center" hidden>
+    <h1>WAKTU <span class="gold">HABIS!</span></h1>
+    <p class="end-sub">Rantaimu putus di sini — main lagi dan sambung lebih panjang.</p>
+    <div id="newbest-slot"></div>
+    <div class="end-score" id="end-score">0</div>
+    <p class="end-sub">poin</p>
+    <div class="stats">
+      <div class="stat-box"><div class="label">KATA DIRANTAI</div><div class="value" id="end-count">0</div></div>
+      <div class="stat-box"><div class="label">KATA TERPANJANG</div><div class="value" id="end-longest">—</div></div>
+      <div class="stat-box"><div class="label">KOMBO TERBAIK</div><div class="value" id="end-combo">×0</div></div>
+    </div>
+    <p class="end-chain" id="end-chain"></p>
+    <button class="btn gold big" id="btn-again">↻ &nbsp;MAIN LAGI</button>
+    <p class="controls" style="margin-top:18px">Skor terbaik: <b id="end-best">0</b></p>
+  </section>
+
+</div>
+<p id="status" class="sr-only" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
